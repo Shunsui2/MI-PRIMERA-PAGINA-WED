@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio | Bastian</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81'
+            }
+          },
+          boxShadow: {
+            glow: '0 10px 40px rgba(99,102,241,.25)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- AOS CDN -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; }
+    ::selection { background: rgba(99,102,241,.25); }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased">
+  <div id="app"></div>
+
+  <!-- Vue 3 CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <!-- AOS CDN -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    const { createApp, computed } = Vue;
+
+    createApp({
+      setup() {
+        const name = 'Bastian Vasquez';
+        const roles = ['Desarrollador en formación', 'Amante de videojuegos', 'Trabajador bajo presión'];
+
+        const skills = [
+          { name: 'Python', level: 88, icon: 'fa-brands fa-python' },
+          { name: 'HTML', level: 92, icon: 'fa-brands fa-html5' },
+          { name: 'CSS', level: 70, icon: 'fa-brands fa-css3-alt' },
+          { name: 'Git', level: 82, icon: 'fa-brands fa-git-alt' },
+          { name: 'GitHub', level: 84, icon: 'fa-brands fa-github' },
+          { name: 'AWS', level: 65, icon: 'fa-brands fa-aws' }
+        ];
+
+        const interests = [
+          { title: 'Videojuegos', desc: 'Me inspiran por su creatividad, lógica y diseño de experiencias.' , icon: 'fa-solid fa-gamepad' },
+          { title: 'Música', desc: 'La uso para concentrarme, crear ambiente y mantener el ritmo.' , icon: 'fa-solid fa-music' },
+          { title: 'Deporte', desc: 'Juego básquet y vólei por diversión, disciplina y energía.' , icon: 'fa-solid fa-basketball' },
+          { title: 'Campo', desc: 'Valoro la tranquilidad, el esfuerzo y la conexión con lo simple.' , icon: 'fa-solid fa-tree' }
+        ];
+
+        const highlights = [
+          'Buen trabajador bajo presión',
+          'Dedicado',
+          'Responsable con mis tareas',
+          'Apoyo en el proyecto Nocelis con el HTML'
+        ];
+
+        const projects = [
+          {
+            title: 'Proyecto Nocelis',
+            tag: 'HTML / Trabajo en equipo',
+            desc: 'Encargado del HTML del proyecto, cuidando estructura, limpieza y orden visual.',
+            icon: 'fa-solid fa-code'
+          },
+          {
+            title: 'Base de aprendizaje web',
+            tag: 'HTML / CSS / Vue',
+            desc: 'Construcción de una base sólida para seguir creciendo en desarrollo frontend.',
+            icon: 'fa-solid fa-layer-group'
+          },
+          {
+            title: 'Perfil técnico',
+            tag: 'Python / Git / AWS',
+            desc: 'Conocimientos listos para seguir ampliándose en desarrollo y despliegue.',
+            icon: 'fa-solid fa-rocket'
+          }
+        ];
+
+        const socialLinks = [
+          { label: 'GitHub', href: '#', icon: 'fa-brands fa-github' },
+          { label: 'LinkedIn', href: '#', icon: 'fa-brands fa-linkedin' },
+          { label: 'Correo', href: 'mailto:tu-correo@ejemplo.com', icon: 'fa-solid fa-envelope' }
+        ];
+
+        const profileInitials = computed(() => name.split(' ').map(p => p[0]).slice(0, 2).join(''));
+
+        return { name, roles, skills, interests, highlights, projects, socialLinks, profileInitials };
+      },
+      mounted() {
+        AOS.init({ duration: 800, once: true, offset: 60 });
+      },
+      template: `
+        <div>
+          <header class="sticky top-0 z-50 backdrop-blur border-b border-white/10 bg-slate-950/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="h-16 flex items-center justify-between">
+                <a href="#inicio" class="flex items-center gap-3 font-bold tracking-tight text-white">
+                  <div class="h-10 w-10 rounded-2xl bg-gradient-to-br from-brand-500 to-fuchsia-500 grid place-items-center shadow-glow">
+                    <span class="text-sm">{{ profileInitials }}</span>
+                  </div>
+                  <span>{{ name }}</span>
+                </a>
+                <nav class="hidden md:flex items-center gap-8 text-sm text-slate-300">
+                  <a href="#sobre-mi" class="hover:text-white transition">Sobre mí</a>
+                  <a href="#habilidades" class="hover:text-white transition">Habilidades</a>
+                  <a href="#proyectos" class="hover:text-white transition">Proyectos</a>
+                  <a href="#contacto" class="hover:text-white transition">Contacto</a>
+                </nav>
+              </div>
+            </div>
+          </header>
+
+          <main>
+            <section id="inicio" class="relative overflow-hidden">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,.22),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(236,72,153,.18),transparent_30%)]"></div>
+              <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative">
+                <div class="grid lg:grid-cols-2 gap-14 items-center">
+                  <div data-aos="fade-up">
+                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-sm text-slate-300 mb-6">
+                      <i class="fa-solid fa-sparkles text-brand-300"></i>
+                      Portafolio personal
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-white">
+                      Hola, soy <span class="bg-gradient-to-r from-brand-400 to-fuchsia-400 bg-clip-text text-transparent">{{ name }}</span>
+                    </h1>
+                    <p class="mt-6 text-lg text-slate-300 max-w-2xl leading-relaxed">
+                      Me gustan los videojuegos, la música, el deporte por diversión y la vida de campo.
+                      Soy una persona dedicada, responsable y capaz de rendir bien bajo presión.
+                    </p>
+                    <div class="mt-8 flex flex-wrap gap-3">
+                      <span v-for="item in highlights" :key="item" class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-slate-200">
+                        {{ item }}
+                      </span>
+                    </div>
+                    <div class="mt-10 flex flex-wrap gap-4">
+                      <a href="#contacto" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-brand-600 hover:bg-brand-500 transition font-semibold shadow-glow">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Contactarme
+                      </a>
+                      <a href="#proyectos" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition font-semibold">
+                        <i class="fa-solid fa-diagram-project"></i>
+                        Ver proyectos
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="lg:justify-self-end" data-aos="zoom-in">
+                    <div class="relative max-w-md mx-auto">
+                      <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-brand-500/20 to-fuchsia-500/20 blur-2xl"></div>
+                      <div class="relative rounded-[2rem] border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur-xl">
+                        <div class="flex items-center gap-4">
+                          <div class="h-20 w-20 rounded-3xl bg-gradient-to-br from-brand-500 to-fuchsia-500 grid place-items-center text-2xl font-bold shadow-glow">
+                            {{ profileInitials }}
+                          </div>
+                          <div>
+                            <p class="text-sm text-slate-400">Perfil profesional</p>
+                            <h2 class="text-2xl font-bold text-white">Desarrollo + disciplina</h2>
+                          </div>
+                        </div>
+                        <div class="mt-6 space-y-4">
+                          <div v-for="role in roles" :key="role" class="flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/60 px-4 py-3">
+                            <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                            <span class="text-slate-200">{{ role }}</span>
+                          </div>
+                        </div>
+                        <div class="mt-6 grid grid-cols-2 gap-4">
+                          <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-4">
+                            <p class="text-slate-400 text-sm">Lenguajes</p>
+                            <p class="text-white font-bold mt-1">Python + Web</p>
+                          </div>
+                          <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-4">
+                            <p class="text-slate-400 text-sm">Enfoque</p>
+                            <p class="text-white font-bold mt-1">Responsabilidad</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="sobre-mi" class="py-20 border-t border-white/10">
+              <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-3 gap-8 items-start">
+                  <div class="lg:col-span-1" data-aos="fade-right">
+                    <p class="text-brand-300 font-semibold uppercase tracking-[0.2em] text-xs">Sobre mí</p>
+                    <h2 class="mt-3 text-3xl font-bold text-white">Una mezcla de pasión, constancia y aprendizaje</h2>
+                    <p class="mt-4 text-slate-300 leading-relaxed">
+                      Estoy construyendo mi camino en programación mientras desarrollo experiencia real en proyectos.
+                      Me gusta aprender haciendo, resolver problemas y aportar con orden y compromiso.
+                    </p>
+                  </div>
+                  <div class="lg:col-span-2 grid sm:grid-cols-2 gap-5" data-aos="fade-up">
+                    <article v-for="item in interests" :key="item.title" class="rounded-[1.75rem] border border-white/10 bg-white/5 p-6 hover:bg-white/[0.07] transition">
+                      <div class="h-12 w-12 rounded-2xl bg-brand-600/20 grid place-items-center text-brand-300 text-xl mb-4">
+                        <i :class="item.icon"></i>
+                      </div>
+                      <h3 class="text-xl font-semibold text-white">{{ item.title }}</h3>
+                      <p class="mt-2 text-slate-300 leading-relaxed">{{ item.desc }}</p>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="habilidades" class="py-20 border-t border-white/10 bg-white/[0.02]">
+              <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-end justify-between gap-6 mb-10" data-aos="fade-up">
+                  <div>
+                    <p class="text-brand-300 font-semibold uppercase tracking-[0.2em] text-xs">Habilidades</p>
+                    <h2 class="mt-3 text-3xl font-bold text-white">Tecnologías que manejo</h2>
+                  </div>
+                  <p class="text-slate-400 max-w-xl hidden md:block">
+                    Un resumen claro de mis herramientas actuales y el nivel de confianza que tengo en cada una.
+                  </p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-8">
+                  <div class="space-y-5" data-aos="fade-right">
+                    <div v-for="skill in skills" :key="skill.name" class="rounded-2xl border border-white/10 bg-slate-900/60 p-5">
+                      <div class="flex items-center justify-between gap-4 mb-3">
+                        <div class="flex items-center gap-3">
+                          <i :class="skill.icon + ' text-xl text-brand-300'"></i>
+                          <span class="font-semibold text-white">{{ skill.name }}</span>
+                        </div>
+                        <span class="text-sm text-slate-400">{{ skill.level }}%</span>
+                      </div>
+                      <div class="h-3 rounded-full bg-white/10 overflow-hidden">
+                        <div class="h-full rounded-full bg-gradient-to-r from-brand-500 to-fuchsia-500" :style="{ width: skill.level + '%' }"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="rounded-[2rem] border border-white/10 bg-gradient-to-br from-white/5 to-white/[0.02] p-8" data-aos="fade-left">
+                    <h3 class="text-2xl font-bold text-white">Lo que aporto</h3>
+                    <div class="mt-6 grid sm:grid-cols-2 gap-4">
+                      <div class="rounded-2xl bg-slate-900/60 border border-white/10 p-5">
+                        <p class="text-slate-400 text-sm">Trabajo</p>
+                        <p class="mt-2 text-white font-semibold">Responsable y constante</p>
+                      </div>
+                      <div class="rounded-2xl bg-slate-900/60 border border-white/10 p-5">
+                        <p class="text-slate-400 text-sm">Presión</p>
+                        <p class="mt-2 text-white font-semibold">Buen desempeño</p>
+                      </div>
+                      <div class="rounded-2xl bg-slate-900/60 border border-white/10 p-5">
+                        <p class="text-slate-400 text-sm">Equipo</p>
+                        <p class="mt-2 text-white font-semibold">Colaboración activa</p>
+                      </div>
+                      <div class="rounded-2xl bg-slate-900/60 border border-white/10 p-5">
+                        <p class="text-slate-400 text-sm">Aprendizaje</p>
+                        <p class="mt-2 text-white font-semibold">Siempre en evolución</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="proyectos" class="py-20 border-t border-white/10">
+              <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10" data-aos="fade-up">
+                  <p class="text-brand-300 font-semibold uppercase tracking-[0.2em] text-xs">Proyectos</p>
+                  <h2 class="mt-3 text-3xl font-bold text-white">Experiencia y enfoque actual</h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                  <article v-for="project in projects" :key="project.title" class="rounded-[1.75rem] border border-white/10 bg-white/5 p-6 hover:-translate-y-1 transition duration-300 shadow-lg shadow-black/20" data-aos="fade-up">
+                    <div class="h-12 w-12 rounded-2xl bg-brand-600/20 grid place-items-center text-brand-300 text-xl mb-5">
+                      <i :class="project.icon"></i>
+                    </div>
+                    <p class="text-xs uppercase tracking-[0.2em] text-slate-400">{{ project.tag }}</p>
+                    <h3 class="mt-3 text-xl font-semibold text-white">{{ project.title }}</h3>
+                    <p class="mt-3 text-slate-300 leading-relaxed">{{ project.desc }}</p>
+                  </article>
+                </div>
+              </div>
+            </section>
+
+            <section id="contacto" class="py-20 border-t border-white/10 bg-white/[0.02]">
+              <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-8 items-start">
+                  <div data-aos="fade-right">
+                    <p class="text-brand-300 font-semibold uppercase tracking-[0.2em] text-xs">Contacto</p>
+                    <h2 class="mt-3 text-3xl font-bold text-white">Trabajemos juntos</h2>
+                    <p class="mt-4 text-slate-300 leading-relaxed max-w-xl">
+                      Si necesitas una persona responsable, dedicada y con ganas de seguir creciendo en desarrollo,
+                      aquí tienes una base profesional para mostrar tu perfil.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap gap-4">
+                      <a v-for="link in socialLinks" :key="link.label" :href="link.href" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+                        <i :class="link.icon"></i>
+                        {{ link.label }}
+                      </a>
+                    </div>
+                  </div>
+
+                  <form class="rounded-[2rem] border border-white/10 bg-slate-900/60 p-6 sm:p-8" data-aos="fade-left" onsubmit="event.preventDefault()">
+                    <div class="grid gap-4">
+                      <input type="text" placeholder="Tu nombre" class="w-full rounded-2xl bg-slate-950/70 border border-white/10 px-4 py-3 outline-none focus:border-brand-500" />
+                      <input type="email" placeholder="Tu correo" class="w-full rounded-2xl bg-slate-950/70 border border-white/10 px-4 py-3 outline-none focus:border-brand-500" />
+                      <textarea rows="5" placeholder="Escribe tu mensaje" class="w-full rounded-2xl bg-slate-950/70 border border-white/10 px-4 py-3 outline-none focus:border-brand-500"></textarea>
+                      <button class="inline-flex justify-center items-center gap-2 px-6 py-3 rounded-2xl bg-brand-600 hover:bg-brand-500 transition font-semibold shadow-glow">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Enviar mensaje
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </section>
+          </main>
+
+          <footer class="border-t border-white/10 py-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+              <p>© 2026 {{ name }}. Portafolio creado con Vue 3 + Tailwind.</p>
+              <p>Hecho para mostrar disciplina, aprendizaje y pasión.</p>
+            </div>
+          </footer>
+        </div>
+      `
+    }).mount('#app');
+  </script>
+</body>
+</html>
